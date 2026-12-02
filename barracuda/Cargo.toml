@@ -111,15 +111,15 @@ petaltongue-viz = ["dep:petal-tongue-scene", "dep:petal-tongue-types"]
 # BarraCuda (standalone primal): math, shaders, compilation, ESN, NPU math
 # Public repo: https://github.com/ecoPrimals/barraCuda
 # Path dep for local dev; falls back to git rev for CI
-barracuda = { path = "../../../primals/barraCuda/crates/barracuda", optional = true }
+barracuda = { path = "../../../ecoPrimals/barraCuda/crates/barracuda", optional = true }
 
 # BLAKE3 hashing for provenance witnesses (compute output hashing)
 # default-features = false drops the `cc` C build dependency (pure Rust impl)
 blake3 = { version = "1", default-features = false }
 
 # petalTongue scene engine: Grammar of Graphics compiler + SVG export for arXiv figures
-petal-tongue-scene = { path = "../../../primals/petalTongue/crates/petal-tongue-scene", optional = true }
-petal-tongue-types = { path = "../../../primals/petalTongue/crates/petal-tongue-types", optional = true }
+petal-tongue-scene = { path = "../../../ecoPrimals/petalTongue/crates/petal-tongue-scene", optional = true }
+petal-tongue-types = { path = "../../../ecoPrimals/petalTongue/crates/petal-tongue-types", optional = true }
 
 # CLI argument parsing for UniBin binary
 clap = { version = "4", features = ["derive"] }
@@ -155,8 +155,8 @@ tokio = { version = "1.50", features = ["rt-multi-thread", "macros"] }
 # NPU hardware: toadStool exposes device capabilities (PCIe driver, model parsing)
 # Math/compilation lives in barraCuda (esn_v2, npu, npu_executor, snn)
 # akida-chip absorbed into toadStool workspace (Aug 7, 2026) — path dep now resolves.
-akida-driver = { path = "../../../primals/toadStool/crates/neuromorphic/akida-driver", optional = true }
-akida-models = { path = "../../../primals/toadStool/crates/neuromorphic/akida-models", optional = true }
+akida-driver = { path = "../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver", optional = true }
+akida-models = { path = "../../../ecoPrimals/toadStool/crates/neuromorphic/akida-models", optional = true }
 
 # GPU compute (wgpu for SHADER_F64 FP64 science compute)
 # Must match barracuda's wgpu version (28) to avoid type conflicts.

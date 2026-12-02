@@ -556,6 +556,8 @@ fn find_litho_binary() -> Option<String> {
     // plasmidBin path first, then PATH
     let home = std::env::var("HOME").unwrap_or_default();
     let candidates = [
+        format!("{}/Development/FORGE/ecoPrimals/loamSpine/ingested/lithoSpore/target/release/litho", home),
+        format!("{}/Development/FORGE/ecoPrimals/loamSpine/ingested/lithoSpore/target/debug/litho", home),
         format!("{}/Development/ecoPrimals/gardens/lithoSpore/target/release/litho", home),
         format!("{}/Development/ecoPrimals/gardens/lithoSpore/target/debug/litho", home),
         "litho".to_string(),
